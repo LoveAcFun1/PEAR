@@ -26,7 +26,6 @@ Models, datasets, retrieval indexes, generated outputs, and checkpoints are inte
 - **Teacher:** Qwen2.5-7B-Instruct in the reported experiments.
 - **Student:** `Alibaba-NLP/gte-multilingual-reranker-base`.
 - **Training group:** 24 documents + one `STOP` candidate.
-- **Teacher score:** `asinh((MIV - 0.01) / 0.5)` for documents; `0.0` for `STOP`.
 - **Objective:** group-wise KL divergence between teacher and student distributions.
 - **Context lengths:** 1,024 query/evidence-state tokens + 2,048 candidate tokens.
 - **Inference:** force one document, then jointly rank remaining documents and `STOP`; select at most five documents.
@@ -190,14 +189,7 @@ bash scripts/evaluate_pear.sh
 
 The script writes both `fixed_top5.jsonl` and `dynamic_stop.jsonl`, then evaluates the progressive result with the specified generator.
 
-## Reproducibility notes
 
-- Random seed: 44.
-- Training data are built only from the HotpotQA training split.
-- No test labels are used for selector training.
-- The first inference step cannot select `STOP`.
-- Maximum evidence size is five.
-- All filesystem locations are supplied by the user; the repository contains no machine-specific paths.
 
 ## Data and model release
 
