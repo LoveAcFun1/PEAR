@@ -49,7 +49,6 @@ configs/                # DeepSpeed configuration
 Python 3.10+ and CUDA-capable PyTorch are recommended.
 
 ```bash
-git clone https://github.com/LoveAcFun1/PEAR.git
 cd PEAR
 python -m venv .venv
 source .venv/bin/activate
