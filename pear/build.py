@@ -50,7 +50,7 @@ def build(source: Path, target: Path) -> None:
                 if greedy:
                     if stopped:
                         continue
-                    stopped = state["stop"]
+                    stopped = depth > 0 and state["stop"]
                     if state["conflict"] and rng.random() >= 0.25:
                         continue
                 key = (index, j)

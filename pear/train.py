@@ -15,7 +15,7 @@ from transformers import (
 )
 from transformers.trainer import Trainer
 
-from .common import DOCS, SEED, SELECTOR, STOP, Row, encode_pairs
+from .common import DOCS, SEED, SELECTOR, STOP, Row, encode_pairs, selector_revision
 
 
 class States(torch.utils.data.Dataset):
@@ -101,9 +101,13 @@ def main() -> None:
         logging_steps=1,
         report_to="none",
     )
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+    revision = selector_revision(args.model)
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.model, revision=revision, trust_remote_code=True
+    )
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model,
+        revision=revision,
         num_labels=1,
         trust_remote_code=True,
     )

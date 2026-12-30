@@ -6,7 +6,15 @@ from typing import Any
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from .common import DEPTHS, STOP, Row, encode_pairs, prompt, read_pool
+from .common import (
+    DEPTHS,
+    STOP,
+    Row,
+    encode_pairs,
+    prompt,
+    read_pool,
+    selector_revision,
+)
 
 
 @torch.inference_mode()
@@ -61,10 +69,14 @@ def main() -> None:
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+    revision = selector_revision(args.model)
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.model, revision=revision, trust_remote_code=True
+    )
     model = (
         AutoModelForSequenceClassification.from_pretrained(
             args.model,
+            revision=revision,
             trust_remote_code=True,
             torch_dtype=torch.float16,
         )

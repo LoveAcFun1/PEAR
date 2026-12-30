@@ -19,6 +19,7 @@ PASSAGE_LIMIT = 2048
 STOP = "[STOP]\nThe current evidence is sufficient; do not add another document."
 TEACHER = "Qwen/Qwen2.5-7B-Instruct"
 SELECTOR = "Alibaba-NLP/gte-multilingual-reranker-base"
+SELECTOR_REVISION = "8215cf04918ba6f7b6a62bb44238ce2953d8831c"
 TASKS = ("HotpotQA", "2WikiMultiHopQA", "WebQuestions", "SQuAD")
 SYSTEM = (
     "You are a helpful, respectful and honest assistant. Always answer as helpfully "
@@ -26,6 +27,12 @@ SYSTEM = (
     "question, please don't share false information."
 )
 Row = dict[str, Any]
+
+
+def selector_revision(model: str) -> str | None:
+    if model == SELECTOR and not Path(model).is_dir():
+        return SELECTOR_REVISION
+    return None
 
 
 def read_pool(path: Path) -> Iterator[Row]:
